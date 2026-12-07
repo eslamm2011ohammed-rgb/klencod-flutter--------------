@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منظومة الفرقة الثانية متقدم – فوج سوق الجمعة</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- بوابة الدخول -->
+  <section id="loginScreen" class="screen active">
+    <div class="login-card">
+      <div class="emblem">⚜️</div>
+      <h1>الفرقة الثانية متقدم</h1>
+      <p class="subtitle">فوج سوق الجمعة – مفوضية طرابلس</p>
+
+      <div class="login-tabs">
+        <button class="tab-btn active" onclick="switchLoginMode('admin')">دخول القيادة</button>
+        <button class="tab-btn" onclick="switchLoginMode('member')">ولي الأمر / الكشاف</button>
+      </div>
+
+      <!-- نموذج دخول القيادة -->
+      <div id="adminLoginForm">
+        <input type="text" id="adminUser" placeholder="اسم المستخدم (admin)">
+        <input type="password" id="adminPass" placeholder="كلمة المرور (2023)">
+        <button class="btn-primary" onclick="loginAdmin()">دخول للوحة التحكم</button>
+      </div>
+
+      <!-- نموذج دخول ولي الأمر / الكشاف -->
+      <div id="memberLoginForm" class="hidden">
+        <input type="text" id="scoutCodeInput" placeholder="أدخل رقم قيد الكشاف...">
+        <button class="btn-primary" onclick="loginMember()">عرض ملف الكشاف</button>
+      </div>
+
+      <p id="loginError" class="error-msg"></p>
+    </div>
+  </section>
+
+  <!-- لوحة تحكم القيادة -->
+  <section id="adminScreen" class="screen">
+    <header class="navbar">
+      <div>
+        <h2>الفرقة الثانية متقدم</h2>
+        <small>فوج سوق الجمعة</small>
+      </div>
+      <button class="btn-logout" onclick="logout()">خروج</button>
+    </header>
+
+    <nav class="section-nav">
+      <button class="nav-btn active" onclick="showTab('scoutsTab', this)">الكشافة</button>
+      <button class="nav-btn" onclick="showTab('attendanceTab', this)">الحضور</button>
+      <button class="nav-btn" onclick="showTab('feesTab', this)">الاشتراكات</button>
+    </nav>
+
+    <main class="container">
+      <!-- إحصائيات سريعة -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span>إجمالي الكشافة</span>
+          <strong id="statTotal">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>الحضور اليوم</span>
+          <strong id="statPresent">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>المسددون</span>
+          <strong id="statPaid">0</strong>
+        </div>
+      </div>
+
+      <!-- قسم سجل الكشافة -->
+      <div id="scoutsTab" class="tab-content active">
+        <div class="box">
+          <h3>إضافة كشاف جديد</h3>
+          <input type="text" id="sName" placeholder="الاسم الثلاثي">
+          <input type="text" id="sCode" placeholder="رقم القيد (مثال: 101)">
+          <select id="sPatrol">
+            <option value="طليعة الصقور">طليعة الصقور</option>
+            <option value="طليعة النمور">طليعة النمور</option>
+            <option value="طليعة الأسود">طليعة الأسود</option>
+            <option value="طليعة الذئاب">طليعة الذئاب</option>
+          </select>
+          <select id="sRank">
+            <option value="مبتدئ">مبتدئ</option>
+            <option value="ثاني">ثاني</option>
+            <option value="أول">أول</option>
+            <option value="عريف طليعة">عريف طليعة</option>
+            <option value="عريف عرفاء">عريف عرفاء</option>
+          </select>
+          <button class="btn-primary" onclick="addScout()">حفظ الكشاف</button>
+        </div>
+
+        <div class="box">
+          <h3>قائمة أفراد الفرقة</h3>
+          <input type="text" id="searchInput" placeholder="ابحث بالاسم أو رقم القيد..." oninput="renderAll()">
+          <div id="scoutsList" class="list-container"></div>
+        </div>
+      </div>
+
+      <!-- قسم الحضور والغياب -->
+      <div id="attendanceTab" class="tab-content">
+        <div class="box">
+          <h3>سجل حضور اليوم (<span id="todayDate"></span>)</h3>
+          <div id="attendanceList" class="list-container"></div>
+        </div>
+      </div>
+
+      <!-- قسم الاشتراكات -->
+      <div id="feesTab" class="tab-content">
+        <div class="box">
+          <h3>متابعة الاشتراكات الشهرية</h3>
+          <div id="feesList" class="list-container"></div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- واجهة ولي الأمر / الكشاف -->
+  <section id="memberScreen" class="screen">
+    <header class="navbar">
+      <div>
+        <h2>بوابة الكشاف وولي الأمر</h2>
+        <small>الفرقة الثانية متقدم – فوج سوق الجمعة</small>
+      </div>
+      <button class="btn-logout" onclick="logout()">خروج</button>
+    </header>
+
+    <main class="container">
+      <div class="box profile-card" id="memberProfile"></div>
+    </main>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
